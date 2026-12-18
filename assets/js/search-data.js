@@ -37,7 +37,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/articles/";
           },
-        },{id: "post-quantizing-recurrent-language-models-is-easier-than-you-think",
+        },{id: "post-llm-architecture-trends-in-2027",
+      
+        title: "LLM Architecture Trends in 2027",
+      
+      description: "Reflections on efficient attention, depth recurrence, and residual connections in 2026, with an outlook on architecture research in 2027.",
+      section: "Posts",
+      handler: () => {
+        
+          window.location.href = "/blog/2026/llm-architecture-trends-in-2027/";
+        
+      },
+    },{id: "post-quantizing-recurrent-language-models-is-easier-than-you-think",
       
         title: "Quantizing Recurrent Language Models Is Easier Than You Think",
       
@@ -130,6 +141,9 @@ ninja.data = [{
           description: "",
           section: "News",},{id: "news-i-have-started-an-internship-at-google-research-where-i-am-working-on-efficient-language-modeling",
           title: 'I have started an internship at Google Research, where I am working on...',
+          description: "",
+          section: "News",},{id: "news-i-am-happy-to-have-4-of-my-latest-works-accepted-at-iclr-2027-more-soon",
+          title: 'I am happy to have 4 of my latest works accepted at ICLR...',
           description: "",
           section: "News",},{id: "projects-project-1",
           title: 'project 1',
