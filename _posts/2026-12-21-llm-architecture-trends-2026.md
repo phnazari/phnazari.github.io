@@ -1,9 +1,9 @@
 ---
 layout: post
-title: "LLM Architecture Trends in 2027"
+title: "LLM Architecture Trends 2026"
 description: Reflections on efficient attention, depth recurrence, and residual connections in 2026, with an outlook on architecture research in 2027.
 tags: Deep-Learning Architectures
-date: 2026-12-18
+date: 2026-12-21
 published: true
 related_posts: false
 _styles: |
@@ -62,9 +62,9 @@ For 2027, I am expecting insights into the benefit of deep looped models. I also
 
 This year, there was an extensive effort to revisit the residual connections in favor of more expressive depth mixing variants. Once again, I identify two distinct but related architectural components.
 
-Hyperconnections[^hyperconnections]<sup>, </sup>[^mhc] expand the residual stream. Each token carries a two-dimensional tensor instead of just a vector. This design is adopted by the latest DeepSeek models[^deepseek4] as well as Mistral 5[^mistral5].
+**Hyperconnections**[^hyperconnections]<sup>, </sup>[^mhc] expand the residual stream. Each token carries a two-dimensional tensor instead of just a vector. This design is adopted by the latest DeepSeek models[^deepseek4] as well as Mistral 5[^mistral5].
 
-(Block) Attention Residuals keep an explicit table of previous layer representations and are, for example, used by Kimi[^attnres] and Inkling[^inkling]. Here, every layer then attends to the previous layers’ representations to form its input. In our recent work, we show that both hyperconnections and attention residuals can be formalized as different instantiations of a Depth Memory framework.[^depth-memory]
+**(Block) Attention Residuals** keep an explicit table of previous layer representations and are, for example, used by Kimi[^attnres] and Inkling[^inkling]. Here, every layer then attends to the previous layers’ representations to form its input. In our recent work, we show that both hyperconnections and attention residuals can be formalized as different instantiations of a Depth Memory framework.[^depth-memory]
 
 There seems to be initial evidence that looped models work well with residual methods. Inkling, for example, combines attention residuals with looping.[^inkling] In 2027, I expect more models to exploit such combinations.
 
