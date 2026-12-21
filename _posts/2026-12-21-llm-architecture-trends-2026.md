@@ -32,27 +32,31 @@ _styles: |
   }
 ---
 
-As the year is coming to an end, I find myself reflecting on the big trends in LLM architecture research in 2026. I can’t help but feel excited seeing so much movement in academia and large scale open source pretraining. At a high level, I would single out the following trends taking models beyond the classic pre-norm transformer:
+As the year is coming to an end, I find myself reflecting on the big trends in LLM architecture research in 2026. I am very excited about all the architectural innovations that reach from small academic scales all the way up to large open source models.
+
+In this post, I want to single out three trends:
 
 ## Efficient Language Modeling Continues
 
 There is continued interest in efficient language modeling. One can identify two schools of thought, both of which approximate dense softmax attention:
 
-**Linear Attention.** The first school of thought studies linearized approximation of the nonlinear softmax primitive. The most prominent examples are Gated DeltaNet (Qwen 4)[^qwen4], Kimi Delta Attention (Kimi Linear)[^kimi-linear] and, most recently, Gated DeltaProduct (Nemotron 4[^nemotron4] and Mistral 5[^mistral5]). Originally used mostly by Chinese open source models, more American and European open source models are starting to adopt linear attention (which I consider my very personal Christmas miracle).
+**Linear Attention.** The first school of thought studies linearized approximations of softmax attention. The most prominent examples are Gated DeltaNet (Qwen 4)[^qwen4], Kimi Delta Attention (Kimi Linear)[^kimi-linear] and, most recently, Gated DeltaProduct (Nemotron 4[^nemotron4] and Mistral 5[^mistral5]). Originally used mostly by Chinese open source models, American and European open source models are starting to adopt linear attention (which I consider my very personal Christmas miracle).
 
-**Sparse Attention.** The second school of thought approximates dense softmax attention by sparsification instead of linearization. The most famous examples are sliding window attention (SWA, f.e. used by Gemma 3)[^gemma3] and DeepSeek Sparse Attention (DSA, f.e. used by Mistral 5 Flash and GLM-5.3-Flash)[^mistral5]<sup>, </sup>[^glm53-flash]. As labs are pushing the Pareto frontier of efficient language modeling, these two approaches can also be combined.[^mistral5]<sup>, </sup>[^glm53-flash]
+**Sparse Attention.** The second school of thought approximates dense softmax attention by sparsification instead of linearization. The most famous examples are sliding window attention (SWA, used by Gemma 3)[^gemma3] and DeepSeek Sparse Attention (DSA, used by Mistral 5 Flash and GLM-5.3-Flash)[^mistral5]<sup>, </sup>[^glm53-flash].
+
+As labs are pushing the Pareto frontier of efficient language modeling, these two approaches can also be combined.[^mistral5]<sup>, </sup>[^glm53-flash]
 
 ## A New Incarnation of Recurrences
 
-The above-mentioned linear attention variants can be written as recurrences over time. Over the last year, there has been increasing interest in LLM architectures that recur over depth instead! I again differentiate between two families of architectures that recur over depth.
+The above-mentioned linear attention variants can be written as recurrences over time. Over the last year, there has been increasing interest in LLM architectures that recur over depth instead! One can again differentiate between two families:
 
 **Looped Models.** The first family, Looped Models, has enjoyed a lot of attention from academia, open source labs[^inkling]<sup>, </sup>[^glm54], and closed source frontier labs.
 
-While I believe academia and open source are probably more or less on top of the latest advancements in linear attention, frontier labs likely have an information advantage over academia when it comes to depth recurrences. The research community is only slowly (or quickly, a question of perspective) starting to develop an intuition for the general behavior of looped models at scale. Schwethelm et al., for example, proposed a new family of scaling laws, finding looped models to be less FLOP efficient than untied ones.
+While I believe academia and open source are probably more or less on top of the latest advancements in linear attention, frontier labs likely have an information advantage over academia when it comes to depth recurrences. The research community is only slowly (or quickly, a question of perspective) starting to develop an intuition for the general behavior of looped models at scale.[^schwethelm]
 
 The field is still exploring different looping recipes. It seems to agree on a prelude/core/coda setup, which runs the first and last layers (the prelude and the coda) of an architecture once, while looping the middle ones (the core).[^huginn] Furthermore, input injections seem to help most of the time.[^chen-scaling] The exact ratio and parametrization of these ingredients are still being explored.
 
-**Full Bandwidth Mechanisms.** Looped models explicitly recur over depth, without decoding tokens between loops. The second family introduces depth recursions implicitly across decode steps. The so-called full-bandwidth transformer[^full-bandwidth] passes activations from one token to the next, implicitly introducing a form of looping. Similarly, recirculation[^recirculation] feeds representations from later layers to earlier during and across tokens.
+**Full Bandwidth Mechanisms.** The first family, looped models, explicitly recurs over depth, without decoding tokens between loops. The second family introduces depth recursions implicitly across decode steps. The so-called full-bandwidth transformer[^full-bandwidth] passes activations from one token to the next, implicitly introducing a form of looping. Similarly, recirculation[^recirculation] feeds representations from later layers to earlier during and across tokens.
 
 The exact benefit of increased recursive depth is not fully established yet. And while some people are trying to push for deeper models[^huginn]<sup>, </sup>[^loom], there is evidence of diminishing returns beyond a recursive depth of two to three in some settings.[^inkling] In particular, Inkling only loops 3 times.[^inkling] And word on the street is that other frontier labs are in the same ballpark.
 
@@ -60,19 +64,17 @@ For 2027, I am expecting insights into the benefit of deep looped models. I also
 
 ## Revisiting Residual Connections
 
-This year, there was an extensive effort to revisit the residual connections in favor of more expressive depth mixing variants. Once again, I identify two distinct but related architectural components.
+This year, there was an extensive effort to revisit the residual connections in favor of more expressive depth mixing variants. Once again, I want to single out two distinct but related architectural components.
 
 **Hyperconnections**[^hyperconnections]<sup>, </sup>[^mhc] expand the residual stream. Each token carries a two-dimensional tensor instead of just a vector. This design is adopted by the latest DeepSeek models[^deepseek4] as well as Mistral 5[^mistral5].
 
-**(Block) Attention Residuals** keep an explicit table of previous layer representations and are, for example, used by Kimi[^attnres] and Inkling[^inkling]. Here, every layer then attends to the previous layers’ representations to form its input. In our recent work, we show that both hyperconnections and attention residuals can be formalized as different instantiations of a Depth Memory framework.[^depth-memory]
+**(Block) Attention Residuals**[^attnres] keep an explicit table of previous layer representations and are, for example, used by Kimi and Inkling[^inkling]. Every layer then attends to the previous layers’ representations to form its input. In our recent work, we show that both hyperconnections and attention residuals can be formalized as different instantiations of a Depth Memory framework.[^depth-memory]
 
 There seems to be initial evidence that looped models work well with residual methods. Inkling, for example, combines attention residuals with looping.[^inkling] In 2027, I expect more models to exploit such combinations.
 
 ## An Outlook for Architecture Research in 2027
 
-Besides the above-mentioned predictions for architecture research in 2027, I expect there to be increased interest in the effect of architecture beyond pretraining. In particular, I expect the emergence of architectures that are co-designed with different objectives.
-
-For example, I predict new insights into the interplay between architecture design and continual learning. A lifelong continual learner requires a bounded state and the ability to learn at test time, and both these capabilities benefit greatly from architectural co-design.
+Besides the above-mentioned predictions for architecture research in 2027, I expect there to be increased interest in architecture design for continual learning. A lifelong continual learner requires a bounded state and the ability to learn at test time, and both these capabilities benefit greatly from architectural co-design.
 
 ## References
 
@@ -91,6 +93,8 @@ For example, I predict new insights into the interplay between architecture desi
 [^inkling]: Thinking Machines Lab. [*Introducing Inkling 2 Mini*](https://thinkingmachines.ai/news/inkling-2-mini/). November 20, 2026.
 
 [^glm54]: Z.ai. [*GLM-5.4: Toward Generalized Coding with Our First Loop Transformer*](https://z.ai/blog/glm-5.4?lang=en). November 23, 2026.
+
+[^schwethelm]: Kristian Schwethelm, Daniel Rueckert, and Georgios Kaissis. [*How Much Is One Recurrence Worth? Iso-Depth Scaling Laws for Looped Language Models*](https://arxiv.org/abs/2604.21106). NeurIPS, 2026.
 
 [^huginn]: Jonas Geiping et al. [*Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach*](https://arxiv.org/abs/2502.05171). arXiv:2502.05171, 2025.
 
