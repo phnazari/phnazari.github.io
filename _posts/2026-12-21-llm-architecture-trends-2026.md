@@ -78,11 +78,11 @@ Besides the above-mentioned predictions for architecture research in 2027, I exp
 
 ## References
 
-[^qwen4]: Qwen Team. [*Qwen 4*](https://github.com/QwenLM/Qwen4/blob/main/README.md). GitHub, 2026.
+[^qwen4]: Qwen Team. [*Qwen4-35B-A3B*](https://huggingface.co/Qwen/Qwen4-35B-A3B). Hugging Face, December 2026.
 
 [^kimi-linear]: Kimi Team. [*Kimi Linear: An Expressive, Efficient Attention Architecture*](https://arxiv.org/abs/2510.26692). arXiv:2510.26692, 2025.
 
-[^nemotron4]: NVIDIA. [*NVIDIA Open Models Advance Frontier for Enterprises and Industries*](https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries). December 1, 2026.
+[^nemotron4]: NVIDIA. [*Nemotron4GDPMixer*](https://docs.nvidia.com/nemo/automodel/nightly/nemo-automodel/nemo_automodel/components/models/nemotron_shortcut/gdp#nemo_automodel-components-models-nemotron_shortcut-gdp-Nemotron4GDPMixer). NeMo AutoModel, 2026.
 
 [^mistral5]: Mistral AI. [*Mistral 5 Flash Preview*](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview). Hugging Face, December 17, 2026.
 
