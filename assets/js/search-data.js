@@ -37,15 +37,15 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/articles/";
           },
-        },{id: "post-llm-architecture-trends-in-2027",
+        },{id: "post-llm-architecture-trends-2026",
       
-        title: "LLM Architecture Trends in 2027",
+        title: "LLM Architecture Trends 2026",
       
       description: "Reflections on efficient attention, depth recurrence, and residual connections in 2026, with an outlook on architecture research in 2027.",
       section: "Posts",
       handler: () => {
         
-          window.location.href = "/blog/2026/llm-architecture-trends-in-2027/";
+          window.location.href = "/blog/2026/llm-architecture-trends-2026/";
         
       },
     },{id: "post-quantizing-recurrent-language-models-is-easier-than-you-think",
